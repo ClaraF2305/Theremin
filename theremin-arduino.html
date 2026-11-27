@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theremin Arduino</title>
+<style>
+  :root { --bg:#f2f4f7; --fg:#1b2430; --accent:#2f6f8f; --muted:#5d6b7a; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12171d; --fg:#e8edf2; --accent:#6bb4d6; --muted:#93a1b0; --card:#1b232c; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--fg);
+         min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:24px 16px; gap:16px; }
+  h1 { font-size:1.4rem; margin:0; }
+  p { margin:0; color:var(--muted); text-align:center; max-width:36rem; }
+  button { font:inherit; padding:12px 22px; border-radius:10px; border:0; background:var(--accent); color:#fff; cursor:pointer; }
+  select, input[type=number] { font:inherit; padding:8px; border-radius:8px; width:5.5rem; }
+  .row { display:flex; gap:14px; align-items:center; flex-wrap:wrap; justify-content:center; }
+  #nota { font-size:3rem; font-weight:700; min-height:1.2em; }
+  .barra { width:min(92vw,420px); height:14px; background:var(--card); border:1px solid var(--accent); border-radius:7px; overflow:hidden; }
+  .barra > div { height:100%; width:0; background:var(--accent); transition:width .05s; }
+  .leg { width:min(92vw,420px); display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted); margin-top:-10px; }
+  #info { font-variant-numeric:tabular-nums; color:var(--muted); font-size:.95rem; }
+</style>
+</head>
+<body>
+  <h1>Theremin Arduino</h1>
+  <p>Sensor do D2 = nota (mais perto, mais agudo). Sensor do D4 = volume. Usa o Chrome ou o Edge e fecha o monitor série do PlatformIO antes de ligar.</p>
+
+  <button id="ligar">Ligar Arduino</button>
+
+  <div class="row">
+    <label>Escala
+      <select id="escala">
+        <option value="0,2,4,5,7,9,11">Maior</option>
+        <option value="0,2,3,5,7,8,10">Menor</option>
+        <option value="0,2,4,7,9" selected>Pentatónica</option>
+        <option value="0,1,2,3,4,5,6,7,8,9,10,11">Cromática</option>
+      </select>
+    </label>
+    <label>Onda
+      <select id="onda"><option>sine</option><option>triangle</option><option>square</option><option>sawtooth</option></select>
+    </label>
+    <label><input type="checkbox" id="inverter"> Inverter volume</label>
+  </div>
+
+  <div class="row">
+    <label>Distância mín. (cm) <input type="number" id="dmin" value="5" min="2" max="100"></label>
+    <label>máx. (cm) <input type="number" id="dmax" value="35" min="10" max="200"></label>
+  </div>
+
+  <div id="nota">–</div>
+  <div class="barra"><div id="vol"></div></div>
+  <div class="leg"><span>volume</span><span id="hz"></span></div>
+  <div id="info">à espera do Arduino…</div>
+
+<script>
+(() => {
+  const NOMES = ["Dó","Dó#","Ré","Ré#","Mi","Fá","Fá#","Sol","Sol#","Lá","Lá#","Si"];
+  const BASE_MIDI = 48, OITAVAS = 2;
+  const $ = id => document.getElementById(id);
+  const limitar = v => Math.max(0, Math.min(1, v));
+
+  let ctx, osc, gain;
+  let volSuave = 0.7;
+let d1Suave = null;      // distância da nota suavizada
+let idxAtual = -1;       // nota atual
+const SUAVIZACAO = 0.25; // mais baixo = mais estável (0.1 a 0.5)
+const HISTERESE = 0.35;  // mais alto = mais difícil mudar de nota (0 a 0.5)
+
+  function iniciarAudio() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    osc = ctx.createOscillator();
+    gain = ctx.createGain();
+    osc.type = $("onda").value;
+    gain.gain.value = 0;
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+  }
+
+ function silencio() {
+  if (gain) gain.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+  $("nota").textContent = "–";
+  $("hz").textContent = "";
+  d1Suave = null;
+  idxAtual = -1;
+}
+
+  function processar(d1, d2) {
+    const MIN = +$("dmin").value, MAX = +$("dmax").value;
+    $("info").textContent = `nota: ${d1.toFixed(1)} cm   volume: ${d2.toFixed(1)} cm`;
+
+    // Sem mão à frente do sensor da nota: silêncio
+    if (d1 < MIN || d1 > MAX) { silencio(); return; }
+
+    // Nota: mais perto = mais agudo, presa à escala
+    const escala = $("escala").value.split(",").map(Number);
+    const total = escala.length * OITAVAS;
+    d1Suave = (d1Suave === null) ? d1 : d1Suave + (d1 - d1Suave) * SUAVIZACAO;
+    const pos = 1 - limitar((d1Suave - MIN) / (MAX - MIN));
+    const bruto = pos * total;
+    // só muda de nota se a mão sair da zona atual com margem
+    if (idxAtual < 0 || bruto < idxAtual - HISTERESE || bruto > idxAtual + 1 + HISTERESE) {
+      idxAtual = Math.min(total - 1, Math.floor(bruto));
+    }
+    const idx = idxAtual;
+    const midi = BASE_MIDI + Math.floor(idx / escala.length) * 12 + escala[idx % escala.length];
+    const freq = 440 * Math.pow(2, (midi - 69) / 12);
+
+    // Volume: sem leitura (0) ou fora do alcance = volume máximo
+    let alvo = 1;
+    if (d2 >= MIN && d2 <= MAX) {
+      alvo = limitar((d2 - MIN) / (MAX - MIN));      // mais longe = mais forte
+      if ($("inverter").checked) alvo = 1 - alvo;
+    }
+    volSuave += (alvo - volSuave) * 0.4;             // suavização
+
+    const t = ctx.currentTime;
+    osc.frequency.setTargetAtTime(freq, t, 0.02);
+    gain.gain.setTargetAtTime(0.03 + 0.4 * volSuave, t, 0.03);
+
+    $("nota").textContent = NOMES[midi % 12] + (Math.floor(midi / 12) - 1);
+    $("hz").textContent = freq.toFixed(0) + " Hz";
+    $("vol").style.width = (volSuave * 100) + "%";
+  }
+
+  async function ligar() {
+    if (!("serial" in navigator)) {
+      $("info").textContent = "Este browser não suporta porta série. Usa o Chrome ou o Edge no computador.";
+      return;
+    }
+    try {
+      iniciarAudio();
+      if (ctx.state === "suspended") await ctx.resume();
+
+      const porta = await navigator.serial.requestPort();
+      await porta.open({ baudRate: 115200 });
+      $("ligar").textContent = "Ligado";
+      $("info").textContent = "a ler…";
+
+      const dec = new TextDecoderStream();
+      porta.readable.pipeTo(dec.writable);
+      const leitor = dec.readable.getReader();
+
+      let buf = "";
+      while (true) {
+        const { value, done } = await leitor.read();
+        if (done) break;
+        buf += value;
+        const linhas = buf.split("\n");
+        buf = linhas.pop();
+        for (const l of linhas) {
+          const [d1, d2] = l.trim().split(",").map(Number);
+          if (isNaN(d1) || isNaN(d2)) continue;
+          processar(d1, d2);
+        }
+      }
+    } catch (err) {
+      $("info").textContent = "Erro: " + err.message;
+      $("ligar").textContent = "Ligar Arduino";
+      silencio();
+    }
+  }
+
+  $("ligar").addEventListener("click", ligar);
+  $("onda").addEventListener("change", () => { if (osc) osc.type = $("onda").value; });
+})();
+</script>
+</body>
+</html>
