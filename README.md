@@ -1,18 +1,18 @@
 # [Nome do projeto]
 
-> [Uma frase que descreve o objeto: «Um objeto que ___ quando ___, para ___.»]
+> [Uma frase que descreve o objeto: «Um objeto que faz música quando se movimenta as mãos, para divertimento.»]
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
-**Dupla:** [Nome 1] · [Nome 2]\
-**Turma:** [TJ / TL / TM]\
+**Trio:** Clara Ferreira · Eva Sousa · Madalena Couto
+**Turma:** TL
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
 ---
 
 ## a) Conceito / Motivação
 
-[Porquê este objeto? Para quem? O que deve provocar em quem o usa? Descrever a intenção — um propósito (resolver, ajudar, informar) ou uma intenção artística/expressiva. 1 a 2 parágrafos.]
+Este objeto foi concebido no entuito de criar música a partir do gesto, podendo se manipular o som de forma simples dependendo da aproximação dos sensores. Este objetofoi criado para todos os tipos de pessoas que gostam de música, já que devido ao pouco movimentpo necessário para  O que deve provocar em quem o usa? Descrever a intenção — um propósito (resolver, ajudar, informar) ou uma intenção artística/expressiva. 1 a 2 parágrafos.]
 
 ## b) Referências
 
