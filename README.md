@@ -12,15 +12,14 @@
 
 ## a) Conceito / Motivação
 
-Este objeto foi concebido no entuito de criar música a partir do gesto, podendo se manipular o som de forma simples dependendo da aproximação dos sensores. Este objetofoi criado para todos os tipos de pessoas que gostam de música, já que devido ao pouco movimentpo necessário para  O que deve provocar em quem o usa? Descrever a intenção — um propósito (resolver, ajudar, informar) ou uma intenção artística/expressiva. 1 a 2 parágrafos.]
+Este objeto foi concebido no entuito de criar música a partir do gesto, podendo se manipular o som de forma simples dependendo da aproximação dos sensores. Este objeto foi criado para todos os tipos de pessoas que gostam de música, já que devido ao pouco movimentpo necessário para o tocar, tras a acessibilidade para que qualquer pessoa o possa usar. O objeto provoca divertimento a qualquer pessoa que o use. Este objeto tem a intenção de dar a acessibilidade para todos poderem fazer músioca apenas com movimentos limitados e simples de compreender.
 
 ## b) Referências
 
 [Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
 
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
-
+- **[Lev Sergeyvich Termen/ Teremim ](https://link)** — A partir do Teremim retiramos a facilidade em que apenas com gestos pode se criar um instrumento não convencional
+- **[Andrés González / Theremino ](https://link)** — A partir desta referencia retiramos parte do código e também a ideia base para o objeto.
 ![Referência visual](media/referencia-01.jpg)
 
 ## c) Inputs / Outputs
@@ -30,21 +29,17 @@ Este objeto foi concebido no entuito de criar música a partir do gesto, podendo
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| [ex.: LDR + resistência 10 kΩ] | [1] | [o que sente] | Input |
-| [ex.: LED + resistência 220 Ω] | [1] | [o que faz] | Output |
-| [ex.: breadboard, fios, cabo USB] | [—] | [ligações e alimentação] | — |
+| Ultrasonic Distance Sensor V2.0 | [2] | [o que sente] | Input |
+| Computador| [1] | [o que faz] | Output |
+| Base Shield, Fios, Cabo USB] | [—] | [ligações e alimentação] | — |
 
 ### Ligação ao computador (se existir)
 
-[Apagar esta secção se o projeto não usar o computador.]
-
 | Sentido | O que circula pela porta série | Exemplo |
-|---------|--------------------------------|---------|
-| Computador → Arduino (input) | [ex.: tecla premida, volume do microfone, dados da webcam] | [o que provoca no objeto] |
-| Arduino → Computador (output) | [ex.: valor do sensor enviado com `Serial.println()`] | [o que aparece no ecrã / projetor / som] |
+| Arduino → Computador (output) | valor do sensor ultrasónico | saída de som |
 
 - **Sketch p5.js:** [link para o repositório]
-- **GitHub Pages:** [link para a página]
+- **GitHub Pages:** [\[link para a página\]](https://claraf2305.github.io/ex.comFORMA1/theremin-arduino.html)
 
 ## Esquema do circuito
 
@@ -52,10 +47,8 @@ Este objeto foi concebido no entuito de criar música a partir do gesto, podendo
 
 ![Esquema do circuito](media/esquema.png)
 
-| Pino do Arduino | Ligado a |
-|-----------------|----------|
-| [A0] | [sinal do LDR] |
-| [13] | [LED] |
+| [D4] | [SENSOR ULTRASÓNICO VOLUME] |
+| [D2] | [SENSOR ULTRASÓNICO NOTA MUSICAL] |
 | 5V / GND | [alimentação] |
 
 ## d) MCU + Algoritmo
@@ -65,9 +58,9 @@ Este objeto foi concebido no entuito de criar música a partir do gesto, podendo
 [Explicar a lógica: o que acontece no `setup()` (uma vez) e a cada volta do `loop()`. Pode ser texto, fluxograma ou pseudocódigo.]
 
 ```text
-SE [condição, ex.: valor do sensor < limiar]
-ENTÃO [ação, ex.: liga o LED]
-SENÃO [ação, ex.: desliga o LED]
+SE [condição, sentir  movimento]
+ENTÃO [ação, dá som]
+SENÃO [ação, não dá som]
 ```
 
 ### Calibração
