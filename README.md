@@ -2,7 +2,7 @@
 
 > [Uma frase que descreve o objeto: «Um objeto que faz música quando se movimenta as mãos, para divertimento.»]
 
-![Fotografia principal do protótipo](media/foto-principal.jpg)
+![Fotografia principal do protótipo] (https://drive.google.com/file/d/1bVpN7iTH-qsXEFc-EaMf5PY4vE7v8din/view?usp=sharing)
 
 **Trio:** Clara Ferreira · Eva Sousa · Madalena Couto
 **Turma:** TL
@@ -18,9 +18,9 @@ Este objeto foi concebido no entuito de criar música a partir do gesto, podendo
 
 [Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
 
-- **[Lev Sergeyvich Termen/ Teremim ](https://link)** — A partir do Teremim retiramos a facilidade em que apenas com gestos pode se criar um instrumento não convencional
-- **[Andrés González / Theremino ](https://link)** — A partir desta referencia retiramos parte do código e também a ideia base para o objeto.
-![Referência visual](media/referencia-01.jpg)
+- **[Lev Sergeyvich Termen/ Teremim ](https://en.wikipedia.org/wiki/Leon_Theremin)** (https://drive.google.com/file/d/1p_cInx2280pZjj3btkIS1TiLgIbkzwm8/view?usp=sharing) — A partir do Teremim retiramos a facilidade em que apenas com gestos pode se criar um instrumento não convencional
+- **[Andrés González / Theremino ](https://projecthub.arduino.cc/tdelatorre/theremino-a-theremin-made-with-arduino-3e661f)** — A partir desta referencia retiramos parte do código e também a ideia base para o objeto.
+![Referência visual](https://drive.google.com/file/d/1fi2zlOlZ4I4IMOmqyqzsT-XTFtt5f8FC/view?usp=sharing)
 
 ## c) Inputs / Outputs
 
@@ -69,9 +69,9 @@ SENÃO [ação, não dá som]
 
 | Situação | Valor lido |
 |----------|-----------:|
-| [ex.: luz ambiente] | [ ] |
-| [ex.: sensor tapado] | [ ] |
-| **Limiar escolhido** | **[ ]** |
+| [mão perto] | [0.00 ] |
+| [mão longe] | [53.67 ] |
+| **Limiar escolhido** | **[30.00 ]** |
 
 ### Código
 
@@ -81,8 +81,7 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 [Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
 
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado: circuito, parte do código, biblioteca…]
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado]
+- **[Andrés González / Theremino ](https://link)** — A partir desta referencia retiramos parte do código e também a ideia base para o objeto.
 
 ## Registo do protótipo
 
@@ -90,18 +89,15 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ![Protótipo em uso](media/prototipo-01.jpg)
 
-**Vídeo:** [link para YouTube / Vimeo, ou ficheiro em `media/`]
+**Vídeo:** [https://drive.google.com/file/d/1okYBzXH5O1tro1G_DOpURL3VPLorSWFj/view?usp=sharing]
 
 ## Processo
 
-[Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
-
-- **Iteração 1:** [ ]
-- **Iteração 2:** [ ]
+A nossa primeira intenção era utilizar uma speaker, no entanto não estava a funcionar por isso a solução foi alterar o output para o computador. Os sensores também não estavam a funcionar corretamente pois só davam apenas um tom e volume.
 
 ## Uso de IA
 
-[Que ferramentas de IA foram usadas (ChatGPT, Claude, Copilot…) e para quê. Indicar que partes do código ou do texto foram geradas ou assistidas. Se não foi usada, escrever «Não foi usada IA».]
+o Claude foi usado para alterar o código original de forma a funcionar com os componentes usados e para o computador funcionar como output em vez de uma coluna. Foi também usado para resolução de problemas e geração de um website.
 
 ---
 
