@@ -87,7 +87,7 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 [Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
 
-![Protótipo em uso](media/prototipo-01.jpg)
+![Protótipo em uso](https://drive.google.com/file/d/1w2iqSVpvYiM4CktTN2V1ybmHMCKnMGx4/view?usp=sharing)
 
 **Vídeo:** [https://drive.google.com/file/d/1okYBzXH5O1tro1G_DOpURL3VPLorSWFj/view?usp=sharing]
 
