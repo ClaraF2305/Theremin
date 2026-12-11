@@ -45,7 +45,7 @@ Este objeto foi concebido no entuito de criar música a partir do gesto, podendo
 
 [Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
 
-![Esquema do circuito](media/esquema.png)
+![Esquema do circuito](https://drive.google.com/file/d/1fi2zlOlZ4I4IMOmqyqzsT-XTFtt5f8FC/view?usp=sharing)
 
 | [D4] | [SENSOR ULTRASÓNICO VOLUME] |
 | [D2] | [SENSOR ULTRASÓNICO NOTA MUSICAL] |
