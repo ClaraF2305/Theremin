@@ -2,7 +2,7 @@
 
 > [Uma frase que descreve o objeto: «Um objeto que faz música quando se movimenta as mãos, para divertimento.»]
 
-![Fotografia principal do protótipo] (https://drive.google.com/file/d/1bVpN7iTH-qsXEFc-EaMf5PY4vE7v8din/view?usp=sharing)
+![Fotografia principal do protótipo] (https://drive.google.com/file/d/1fi2zlOlZ4I4IMOmqyqzsT-XTFtt5f8FC/view?usp=sharing)
 
 **Trio:** Clara Ferreira · Eva Sousa · Madalena Couto
 **Turma:** TL
@@ -45,7 +45,7 @@ Este objeto foi concebido no entuito de criar música a partir do gesto, podendo
 
 [Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
 
-![Esquema do circuito] https://drive.google.com/file/d/1fi2zlOlZ4I4IMOmqyqzsT-XTFtt5f8FC/view?usp=sharing 
+![Esquema do circuito] https://drive.google.com/file/d/1bVpN7iTH-qsXEFc-EaMf5PY4vE7v8din/view?usp=sharing
 
 | [D4] | [SENSOR ULTRASÓNICO VOLUME] |
 | [D2] | [SENSOR ULTRASÓNICO NOTA MUSICAL] |
