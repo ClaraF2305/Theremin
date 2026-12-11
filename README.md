@@ -1,4 +1,4 @@
-# [Nome do projeto]
+# Teremim
 
 > [Uma frase que descreve o objeto: «Um objeto que faz música quando se movimenta as mãos, para divertimento.»]
 
