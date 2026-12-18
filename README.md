@@ -5,7 +5,7 @@
 ![Fotografia principal do protótipo] (https://drive.google.com/file/d/1fi2zlOlZ4I4IMOmqyqzsT-XTFtt5f8FC/view?usp=sharing)
 
 **Trio:** Clara Ferreira · Eva Sousa · Madalena Couto
-**Turma:** TL
+**Turma:** TL 
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
 ---
@@ -109,3 +109,5 @@ o Claude foi usado para alterar o código original de forma a funcionar com os c
 4. Abrir o **Serial Monitor** (9600 baud) para ver os valores lidos.
 
 Guia completo: [Computação Física com Arduino](https://hacktoimprove.com/classes/Recursos/ComputacaoFisicaArduino/)
+
+https://drive.google.com/file/d/1ryTDD2QcQxA32hXEOsVPIXD6FAGNTbBd/view?usp=sharing
